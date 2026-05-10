@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #eee;
+    }
+
+    header {
+        background: linear-gradient(90deg, #0f3460 0%, #533483 100%);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 3px solid #e94560;
+    }
+
+    header h1 {
+        font-size: 2.5em;
+        color: #ff006e;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    nav {
+        background: #0f3460;
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: #eee;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: all 0.3s;
+    }
+
+    nav a:hover {
+        background: #e94560;
+        color: white;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .featured {
+        background: linear-gradient(135deg, #533483 0%, #0f3460 100%);
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border-left: 5px solid #ff006e;
+    }
+
+    .featured h2 {
+        color: #ff006e;
+        margin-bottom: 15px;
+        font-size: 2em;
+    }
+
+    .featured p {
+        line-height: 1.6;
+        font-size: 1.1em;
+    }
+
+    .news-grid {
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .news-card {
+        background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 2px solid #533483;
+    }
+
+    .news-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(255, 0, 110, 0.3);
+    }
+
+    .card-header {
+        background: linear-gradient(90deg, #e94560 0%, #ff006e 100%);
+        padding: 15px;
+        color: white;
+    }
+
+    .card-header h3 {
+        font-size: 1.3em;
+        margin-bottom: 5px;
+    }
+
+    .card-date {
+        font-size: 0.85em;
+        opacity: 0.9;
+    }
+
+    .card-body {
+        padding: 15px;
+        line-height: 1.6;
+    }
+
+    .card-footer {
+        padding: 10px 15px;
+        background: rgba(83, 52, 131, 0.5);
+        text-align: right;
+    }
+
+    .card-footer a {
+        color: #ff006e;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .card-footer a:hover {
+        color: #e94560;
+    }
+
+    .category-tag {
+        display: inline-block;
+        background: #e94560;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .sidebar {
+        background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #ff006e;
+        margin-bottom: 30px;
+    }
+
+    .sidebar h3 {
+        color: #ff006e;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+    }
+
+    .sidebar ul {
+        list-style: none;
+    }
+
+    .sidebar ul li {
+        padding: 8px 0;
+        border-bottom: 1px solid #533483;
+    }
+
+    .sidebar ul li:last-child {
+        border-bottom: none;
+    }
+
+    .sidebar ul li a {
+        color: #ff006e;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .sidebar ul li a:hover {
+        color: #e94560;
+    }
+
+    footer {
+        background: #0f3460;
+        color: #eee;
+        text-align: center;
+        padding: 30px;
+        margin-top: 50px;
+        border-top: 3px solid #e94560;
+    }
+
+    footer p {
+        margin-bottom: 10px;
+    }
+
+    .social-links {
+        margin-top: 15px;
+    }
+
+    .social-links a {
+        color: #ff006e;
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .social-links a:hover {
+        color: #e94560;
+    }
+</style>
+
+<header>
+    <h1>⚡ AnimeNews Pro ⚡</h1>
+    <p style="color: #aaa; margin-top: 10px;">Suas notícias de anime em tempo real</p>
+</header>
+
+<nav>
+    <a href="#home">Início</a>
+    <a href="#news">Notícias</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#animes">Animes</a>
+    <a href="#manga">Mangá</a>
+    <a href="#events">Eventos</a>
+    <a href="#contact">Contato</a>
+</nav>
+
+<div class="container">
+    <div class="featured">
+        <h2>📰 Notícia em Destaque</h2>
+        <span class="category-tag">IMPORTANTE</span>
+        <p>Jujutsu Kaisen Season 3 quebra recordes de audiência! A terceira temporada do anime mais aguardado do ano
+            superou todas as expectativas com um finale épico que deixou os fãs pedindo por mais. Com animação de tirar
+            o fôlego e cenas de ação memoráveis, esta temporada solidifica Jujutsu Kaisen como um dos maiores sucessos
+            do ano. Os criadores já confirmam trabalho na próxima temporada.</p>
+    </div>
+
+    <div class="news-grid">
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Attack on Titan Finaliza com Sucesso</h3>
+                <div class="card-date">15 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>O fim épico de Attack on Titan chega com uma resolução que surpreendeu e emocionou milhões de
+                    espectadores ao redor do mundo. A batalha final entre Eren e seus amigos marcou o encerramento de
+                    uma jornada de 13 anos.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Novo Estúdio MAPPA Anuncia Projetos</h3>
+                <div class="card-date">14 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ESTÚDIO</span>
+                <p>O renomado estúdio MAPPA revelou seus próximos projetos para 2024, incluindo adaptações de mangás
+                    aclamados e sequências esperadas. Entre os anúncios, estão as continuações de franquias populares.
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Demon Slayer: Kimetsu no Yaiba em Destaque</h3>
+                <div class="card-date">13 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>A saga do Distrito de Diversão do anime Demon Slayer recebeu prêmios internacionais de animação,
+                    consolidando a série como uma das melhores produções do ano. Os fãs aguardam ansiosamente os
+                    próximos arcos.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Mangá One Piece Atinge Novo Marco</h3>
+                <div class="card-date">12 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">MANGA</span>
+                <p>O mangá One Piece alcançou 50 milhões de cópias vendidas em todo o mundo, estabelecendo um novo
+                    recorde na indústria de mangás. A série continua quebrando recordes de popularidade há mais de duas
+                    décadas.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>My Hero Academia Anuncia Filme Especial</h3>
+                <div class="card-date">11 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">CINEMA</span>
+                <p>A franquia My Hero Academia anunciou um filme especial que unite personagens de diferentes universos.
+                    Este projeto ambicioso promete ser o maior crossover já feito na série.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Chainsaw Man Ganha Especial de Natal</h3>
+                <div class="card-date">10 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>MAPPA confirmou um episódio especial de Natal para Chainsaw Man que expandirá a própria história. O
+                    episódio contará com animação especial feita exclusivamente para esta ocasião festiva.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Tokyo Ghoul: Re Adaptation Confirmada</h3>
+                <div class="card-date">09 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ADAPTAÇÃO</span>
+                <p>O estúdio Pierrot anunciou uma re-adaptação de Tokyo Ghoul que seguirá mais fielmente o mangá
+                    original. Os fãs esperam que desta vez a série faça justiça à história original.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Bleach: Thousand Year Blood War Retorna</h3>
+                <div class="card-date">08 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>A continuação de Bleach: Thousand Year Blood War foi confirmada para janeiro de 2024. Os fãs
+                    clássicos estão entusiasmados em finalmente ver a conclusão épica da série.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Naruto Prequel Anime Anunciado</h3>
+                <div class="card-date">07 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>Studio Pierrot anunciou um novo anime prequela de Naruto que explorará a história do Senju vs Uchiha.
+                    Este projeto ambicioso promete responder muitas perguntas dos fãs.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Sword Art Online Ganha Novo Arco</h3>
+                <div class="card-date">06 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>O anúncio de um novo arco para Sword Art Online foi feito durante a Anime Expo. Esta continuação
+                    explorará mundos virtuais ainda não vistos na série anterior.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Re:Zero Cour 3 Quebra Recordes</h3>
+                <div class="card-date">05 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">ANIME</span>
+                <p>A terceira temporada de Re:Zero conquistou recorde de trending no Twitter com suas cenas climáticas e
+                    revelações chocantes. A série continua mantendo os espectadores à beira do caos.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Genshin Impact Collab com Anime Popular</h3>
+                <div class="card-date">04 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">GAME</span>
+                <p>O jogo Genshin Impact anunciou uma colaboração especial com um anime popular, incluindo novos
+                    personagens e conteúdo exclusivo para os jogadores.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Crunchyroll Anuncia Novos Lançamentos</h3>
+                <div class="card-date">03 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">STREAMING</span>
+                <p>A plataforma Crunchyroll revelou sua agenda de lançamentos para o próxima estação, com títulos
+                    originais e exclusivos que prometem revolucionar a indústria.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Festival de Anime em Tóquio 2024</h3>
+                <div class="card-date">02 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">EVENTO</span>
+                <p>O maior festival de anime de Tóquio foi oficialmente confirmado para 2024 com participação de
+                    estúdios e criadores do mundo inteiro. Aguarde por anúncios de painéis emocionantes.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="card-header">
+                <h3>Mangaka Famoso Anuncia Nova Série</h3>
+                <div class="card-date">01 de Dezembro, 2023</div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">MANGA</span>
+                <p>Um dos mangakas mais renomados do mundo anunciou uma série completamente nova que promete explorar
+                    gêneros nunca antes visitados. A adaptação em anime já está sendo negociada.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#read-more">Ler mais →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar" style="margin-left: 20px; margin-right: 20px; max-width: 1200px;">
+    <h3>📊 Top 5 Mangás</h3>
+    <ul>
+        <li><a href="#">One Piece - Capítulo 1100</a></li>
+        <li><a href="#">Jujutsu Kaisen - Revelação Épica</a></li>
+        <li><a href="#">Chainsaw Man - Novo Arco</a></li>
+        <li><a href="#">Solo Leveling - Traduções</a></li>
+        <li><a href="#">Tower of God - Continuação</a></li>
+    </ul>
+</div>
+
+<div class="sidebar" style="margin-left: 20px; margin-right: 20px; max-width: 1200px;">
+    <h3>🎬 Top 5 Animes em Airing</h3>
+    <ul>
+        <li><a href="#">Jujutsu Kaisen Season 3 - Episodes</a></li>
+        <li><a href="#">Demon Slayer - Novo Arco</a></li>
+        <li><a href="#">My Hero Academia - Temporada 7</a></li>
+        <li><a href="#">Chainsaw Man - Part 2</a></li>
+        <li><a href="#">Bleach - Thousand Year War</a></li>
+    </ul>
+</div>
+
+<footer>
+    <p>&copy; 2024 AnimeNews Pro - Todos os direitos reservados</p>
+    <p>Apaixonados por animes desde 2010</p>
+    <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+    </div>
+</footer>

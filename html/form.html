@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulários</title>
+</head>
+<body>
+    <h1>Digite seu Endereço</h1>
+
+<form action="../../JobfinderBrasil/processar_contato.php" method="get" enctype="multipart/form-data">
+<label>
+Rua:
+<input type="" name="rua" id="irua" autocomplete="street-address"><br><br>
+</label>
+
+<label>
+Número:
+<input type="number" name="num" id="inum" autocomplete="cc-number"><br><br>
+</label>
+
+<label>
+E-mail:
+<input type="email" name="emai" id="iemai" autocomplete="cc-number"><br><br>
+</label>
+<label>
+Arquivo:
+<input type="file" name="file" id="ifile" autocomplete="cc-number"><br><br><br><br>
+</label>
+
+<button type="submit">Enviar dados</button><br>
+<button type="reset">Resetar</button>
+</form>
+
+</body>
+</html>

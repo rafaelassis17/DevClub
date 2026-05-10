@@ -1,0 +1,31 @@
+* {
+    padding: 0;
+    margin: 0px;
+    box-sizing: border-box;
+    
+}
+
+
+.box {
+    background-color: #ff1395;
+    height: 200px;
+    width: 200px;
+    margin: 40px;
+    display: inline-block;
+}
+
+.box2 {
+    height: 200px;
+    width: 200px;
+    background-color: aquamarine;
+    margin: 40px;
+    display: inline-block;
+}
+
+.box3 {
+    height: 200px;
+    width: 200px;
+    background-color: blueviolet;
+    margin: 40px;
+    display: inline-block;
+}

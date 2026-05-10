@@ -1,0 +1,13 @@
+*{
+    margin: 0;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.container{
+    height: calc(100vh - 200px);
+    width: calc((50vw + 200px)/2);
+    background-color: blueviolet;
+}
+
+
